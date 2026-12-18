@@ -135,7 +135,7 @@ public sealed partial class Loopbound
     string Hint()
     {
         bool key=flow.HasKey;
-        if(sector==1)return key?"Climb the steps and cross the right edge from the top platform.":"Walk off the left edge to find the golden key.";
+        if(sector==1)return stage.Calib ? stage.Calib.RouteHint() : (key?"Climb the steps and cross the right edge from the top platform.":"Walk off the left edge to find the golden key.");
         if(sector==2){
             if(stage.Depot)return stage.Depot.RouteHint();
             if(!key)return "Climb the left steps. Jump left from the edge.";

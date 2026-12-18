@@ -27,6 +27,7 @@ public sealed class LoopHazard : MonoBehaviour
     private LevelFlow flow;
     private Level03PowerLift lift;
     private TransitDepot depot;
+    private CalibrationRoom calib;
     private LoopAudio audioBus;
     private float clock;
 
@@ -42,6 +43,7 @@ public sealed class LoopHazard : MonoBehaviour
         flow = FindObjectOfType<LevelFlow>();
         lift = FindObjectOfType<Level03PowerLift>();
         depot = FindObjectOfType<TransitDepot>();
+        calib = FindObjectOfType<CalibrationRoom>();
         audioBus = FindObjectOfType<LoopAudio>();
         if (flow) flow.CompletionChanged += OnCompletion;
         if (frames == null || frames.Length == 0 || (kind == Kind.SecurityScanner && frames.Length != 3))
@@ -120,6 +122,7 @@ public sealed class LoopHazard : MonoBehaviour
         if (!player || (flow && (!flow.IsPlayer(other) || flow.IsComplete))) return;
         if (lift && lift.Powered) lift.RecoverFromHazard();
         else if (depot && depot.HasCheckpoint) depot.RecoverFromHazard();
+        else if (calib && calib.HasCheckpoint) calib.RecoverFromHazard();
         else if (flow) flow.RestartLevel();
         else player.ResetToSpawn();
     }

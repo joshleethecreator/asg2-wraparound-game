@@ -38,48 +38,70 @@ public static class Level01Builder
         camera.clearFlags = CameraClearFlags.SolidColor;
         camera.transform.position = new Vector3(0, 0, -10);
         cameraObject.AddComponent<AudioListener>();
-        room = new GameObject("Level 01 - Observation room").transform;
+        cameraObject.AddComponent<CalibrationRoom>();
+        if (!demo) cameraObject.AddComponent<Loopbound>();
+        room = new GameObject("Level 01 - Calibration Room").transform;
         var navy = new Color(.035f, .075f, .11f);
         var panel = new Color(.047f, .104f, .145f);
-        Rect("Research station back wall", 0, 0, 20, 11.25f, navy, -20);
+        Rect("Research station back wall", 0, 3.375f, 20, 18.0f, navy, -20);
         for (int i = 0; i < 7; i++)
         {
             float x = -8.7f + i * 2.9f;
-            Rect("Wall panel " + i, x, .15f, 2.7f, 7.6f, panel, -19);
+            Rect("Wall panel " + i, x, 3.4f, 2.7f, 14.8f, panel, -19);
             Rect("Panel lower seam " + i, x, -2.35f, 2.5f, .035f, new Color(.09f,.17f,.21f), -18);
-            Rect("Panel header " + i, x, 3.7f, 2.5f, .05f, new Color(.09f,.18f,.22f), -18);
+            Rect("Panel header " + i, x, 10.6f, 2.5f, .05f, new Color(.09f,.18f,.22f), -18);
             for (int b = 0; b < 2; b++)
-                Rect("Panel bolt", x - 1.05f + b*2.1f, 3.43f, .055f, .055f, new Color(.18f,.28f,.31f), -17);
+                Rect("Panel bolt", x - 1.05f + b*2.1f, 10.33f, .055f, .055f, new Color(.18f,.28f,.31f), -17);
         }
-        Rect("Rear horizontal pipe", 0, 2.75f, 19.6f, .16f, new Color(.025f,.055f,.08f), -16);
-        Rect("Rear pipe highlight", 0, 2.82f, 19.6f, .025f, new Color(.08f,.17f,.21f), -15);
+        Rect("Rear horizontal pipe", 0, 9.6f, 19.6f, .16f, new Color(.025f,.055f,.08f), -16);
+        Rect("Rear pipe highlight", 0, 9.67f, 19.6f, .025f, new Color(.08f,.17f,.21f), -15);
         foreach (float x in new[] {-7f, -2f, 3f, 8f})
         {
-            Rect("Ceiling lamp housing", x, 4f, 1.65f, .25f, new Color(.025f,.05f,.07f), -14);
-            Rect("Cyan work light", x, 3.84f, 1.2f, .065f, cyan, -13);
+            Rect("Ceiling lamp housing", x, 10.9f, 1.65f, .25f, new Color(.025f,.05f,.07f), -14);
+            Rect("Cyan work light", x, 10.74f, 1.2f, .065f, cyan, -13);
         }
 
-        Platform("Left ground", -5, -4.4f, 10, .8f);
-        Platform("Right ground", 5, -4.4f, 10, .8f);
-        Platform("Central barrier", .1f, .1f, 1f, 8.2f);
-        Platform("Right step 1", 3.2f, -2.79f, 2.2f, .28f);
-        Platform("Right step 2", 5.35f, -1.44f, 2.2f, .28f);
-        Platform("Right high launch", 8.2f, -.09f, 3.6f, .28f);
-        Platform("Left high exit platform", -7.2f, -.09f, 5.6f, .28f);
-        for (int i = 0; i < 5; i++)
-            Rect("Barrier service seam", .1f, -3.4f + i*1.5f, .96f, .035f, new Color(.1f,.19f,.24f), 1);
+        // 11 sequential platforms across 1.6 screens (CamMinY=0, CamMaxY=6.75).
+        Platform("Calib 01", -7.25f, -4.60f, 5.5f, .80f);
+        Platform("Calib 02",  7.25f, -4.60f, 5.5f, .80f);
+        Platform("Calib 03",  2.10f, -3.02f, 3.2f, .24f);
+        Platform("Calib 04", -2.00f, -1.72f, 3.2f, .24f);
+        Platform("Calib 05", -7.80f, -0.42f, 4.4f, .24f);
+        Platform("Calib 06",  7.25f,  0.38f, 5.5f, .24f);
+        Platform("Calib 07",  0.15f,  1.73f, 3.5f, .24f);
+        Platform("Calib 08", -7.10f,  3.08f, 5.8f, .24f);
+        Platform("Calib 09",  7.25f,  3.88f, 5.5f, .24f);
+        Platform("Calib 10",  0.35f,  5.23f, 5.3f, .24f);
+        Platform("Calib 11", -6.80f,  6.58f, 4.8f, .24f);
+
         foreach (float x in new[]{-9.9f,9.9f})
         {
-            for(int i=0;i<18;i++) Rect("Connected boundary dash",x,-3.8f+i*.43f,.035f,.23f,cyan,3);
-            Arrow(x < 0 ? -9.55f : 9.55f, -3.35f, x < 0 ? -1 : 1);
-            Arrow(x < 0 ? -9.55f : 9.55f, .8f, x < 0 ? -1 : 1);
+            for(int i=0;i<28;i++) Rect("Connected boundary dash",x,-4.1f+i*.43f,.035f,.23f,cyan,3);
+            Arrow(x < 0 ? -9.55f : 9.55f, -3.45f, -1);
+            Arrow(x < 0 ? -9.55f : 9.55f,  0.55f, -1);
+            Arrow(x < 0 ? -9.55f : 9.55f,  4.05f, -1);
         }
-        Label("OBSERVATION  /  01", -8.9f, 2.65f, .085f, new Color(.17f,.32f,.39f));
-        Label("KEY ACCESS", 5.9f, -2.65f, .045f, new Color(.86f,.67f,.3f));
-        Label("EXIT", -8.45f, 1.25f, .06f, cyan);
-        Label("ASCEND", 3.1f, -3.55f, .045f, new Color(.46f,.62f,.68f));
+        Label("CALIBRATION  /  01", -8.9f, 9.65f, .085f, new Color(.17f,.32f,.39f));
+        Label("KEY ACCESS", 0.7f, -2.45f, .045f, new Color(.86f,.67f,.3f));
+        Label("EXIT", -8.45f, 8.05f, .06f, cyan);
 
-        var player = Instantiate("PrototypePlayer", new Vector2(-5.3f,-3.48f));
+        var h1 = InstantiatePath("Assets/Loopbound/Hazards/ElectrifiedFloor.prefab", new Vector2(-7.10f, -4.20f));
+        h1.name = "H1 ElectrifiedFloor";
+        h1.transform.localScale = new Vector3(0.91f, 1f, 1f);
+        var h1Comp = h1.GetComponent<LoopHazard>();
+        h1Comp.activation = LoopHazard.Power.Always;
+
+        var h2 = InstantiatePath("Assets/Loopbound/Hazards/SecurityScanner.prefab", new Vector2(0.35f, 5.35f));
+        h2.name = "H2 SecurityScanner";
+        h2.transform.localScale = new Vector3(0.90f, 0.90f, 1f);
+        var h2Comp = h2.GetComponent<LoopHazard>();
+        h2Comp.activation = LoopHazard.Power.AfterKey;
+        h2Comp.safeDuration = 3.0f;
+        h2Comp.warningDuration = 1.0f;
+        h2Comp.dangerDuration = 1.2f;
+        h2Comp.phaseOffset = 0f;
+
+        var player = Instantiate("PrototypePlayer", new Vector2(-5.00f, -3.725f));
         var controller = player.GetComponent<PlayerController2D>();
         var visual = player.transform.Find("Visual");
         var image = visual.GetComponent<SpriteRenderer>();
@@ -100,8 +122,8 @@ public static class Level01Builder
         serialized.FindProperty("nextSceneName").stringValue = demo ? "" : "Level02";
         serialized.FindProperty("player").objectReferenceValue = controller;
         serialized.ApplyModifiedPropertiesWithoutUndo();
-        Instantiate("LevelKey", new Vector2(6.6f,-3.3f));
-        Instantiate("LevelExit", new Vector2(-7.4f,.79f));
+        Instantiate("LevelKey", new Vector2(1.55f, -2.27f));
+        Instantiate("LevelExit", new Vector2(-7.40f, 7.44f));
         var feedback = new GameObject("Level 01 boundary and key feedback").AddComponent<Level01Feedback>();
         feedback.player=controller.GetComponent<Rigidbody2D>();feedback.level=level;
         feedback.boundaryMarks=room.GetComponentsInChildren<SpriteRenderer>()
@@ -141,8 +163,13 @@ public static class Level01Builder
 
     private static GameObject Instantiate(string name,Vector2 position)
     {
-        var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/"+name+".prefab");
-        if(prefab==null) throw new Exception("Missing shared prefab: "+name);
+        return InstantiatePath("Assets/Prefabs/"+name+".prefab", position);
+    }
+
+    private static GameObject InstantiatePath(string assetPath, Vector2 position)
+    {
+        var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(assetPath);
+        if(prefab==null) throw new Exception("Missing shared prefab: "+assetPath);
         var instance=(GameObject)PrefabUtility.InstantiatePrefab(prefab);
         instance.transform.position=position;
         return instance;

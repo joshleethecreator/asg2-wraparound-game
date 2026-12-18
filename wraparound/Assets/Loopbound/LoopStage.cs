@@ -41,6 +41,7 @@ internal sealed class LoopStage : MonoBehaviour
     public Level03PowerLift Lift => lift;
     public SyncTower Tower {get;private set;}
     public TransitDepot Depot {get;private set;}
+    public CalibrationRoom Calib {get;private set;}
 
     Sprite Make(string id)
     {
@@ -74,11 +75,13 @@ internal sealed class LoopStage : MonoBehaviour
             if(a.gameObject.scene==gameObject.scene)a.mute=true;
         Tower=cam.GetComponent<SyncTower>();
         Depot=cam.GetComponent<TransitDepot>();
-        float stretch=(Tower||Depot)?1.26f:1;
+        Calib=cam.GetComponent<CalibrationRoom>();
+        float stretch=(Tower||Depot||Calib)?1.26f:1;
         var backdrop=Paint("Level0"+n,cam.transform.position,width*stretch,height*stretch,-100);
         backdrop.color=new Color(.74f,.75f,.77f);
         if(Tower)Tower.SetScenery(backdrop,Paint("Dawn",cam.transform.position,width,height*818f/720f*1.08f,-99));
         if(Depot)Depot.SetScenery(backdrop,Paint("Dawn",cam.transform.position,width,height*818f/720f*1.08f,-99));
+        if(Calib)Calib.SetScenery(backdrop,Paint("Dawn",cam.transform.position,width,height*818f/720f*1.08f,-99));
         foreach(var box in FindObjectsOfType<BoxCollider2D>(true))
         {
             int i=System.Array.IndexOf(Decks[n-1],box.name);
@@ -86,11 +89,12 @@ internal sealed class LoopStage : MonoBehaviour
             if(Tower && box.name.StartsWith("Relay "))i=5;
             if(Depot && box.name=="Lower divider")i=1;
             if(Depot && box.name.StartsWith("Depot "))i=(box.name=="Depot 01"?2:box.name=="Depot 15"?8:5);
+            if(Calib && box.name.StartsWith("Calib "))i=(box.name=="Calib 01"||box.name=="Calib 02")?0:box.name=="Calib 08"?4:box.name=="Calib 11"?5:2;
             if(i<0)continue;
             Vector2 size=Vector2.Scale(box.size,box.transform.lossyScale);
             Vector2 pos=box.transform.TransformPoint(box.offset);
             if(Tower && i==0){pos.y-=.45f;size.y+=.90f;}
-            if(n==1 && i==0){pos.x=0;size.x=20;}
+            if(n==1 && i==0 && !Calib){pos.x=0;size.x=20;}
             // Thin jump-through treads keep the same walking surface as their collider.
             if(Tower && box.usedByEffector && box.attachedRigidbody==null){
                 pos.y+=(size.y-.16f)*.5f;
@@ -161,6 +165,9 @@ internal sealed class LoopStage : MonoBehaviour
         }
         else if(Depot && Depot.Resets>recovered){
             Resets++;sound.Fx("impactMetal",.22f,.91f);lastX=body.position.x;recovered=Depot.Resets;
+        }
+        else if(Calib && Calib.Resets>recovered){
+            Resets++;sound.Fx("impactMetal",.22f,.91f);lastX=body.position.x;recovered=Calib.Resets;
         }
         foreach(var b in beams){
             int state=b.read();

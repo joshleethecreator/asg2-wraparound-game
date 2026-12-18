@@ -57,7 +57,7 @@ public sealed class Level01Demo : MonoBehaviour
         GUI.DrawTexture(new Rect(0, 0, 1280, 82), Texture2D.whiteTexture);
         GUI.DrawTexture(new Rect(0, 672, 1280, 48), Texture2D.whiteTexture);
         GUI.color = Color.white;
-        GUI.Label(new Rect(35, 13, 550, 40), "01  /  OBSERVATION ROOM", title);
+        GUI.Label(new Rect(35, 13, 550, 40), "01  /  CALIBRATION ROOM", title);
         GUI.Label(new Rect(38, 52, 600, 22), "SCREEN-WRAP RESEARCH STATION   /   LEVEL 1 DEMO", small);
         var keyLabel = level.IsComplete ? "LEVEL 1 COMPLETE" :
             level.HasKey ? "KEY ACQUIRED  /  REACH THE EXIT" : "FIND THE GOLD KEY";
@@ -69,8 +69,8 @@ public sealed class Level01Demo : MonoBehaviour
 
         if (!paused && !level.IsComplete)
         {
-            string hint = level.HasKey ? "Climb the right-hand stairs. Jump through the right edge to reach the high exit."
-                : "The cyan edges connect. Walk left to appear on the right and find the key.";
+            string hint = level.HasKey ? "Climb the staggered steps, wait for the teal scanner, and reach the upper exit."
+                : "Jump the electrified grate and wrap left to collect the key.";
             GUI.Label(new Rect(165, 92, 950, 34), hint, text);
         }
         if (!paused && !level.IsComplete) return;

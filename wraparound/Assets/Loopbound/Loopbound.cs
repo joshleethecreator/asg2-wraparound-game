@@ -82,6 +82,7 @@ public sealed partial class Loopbound : MonoBehaviour
         if(entry.y==4){
             // Only send direction/jump inputs once the actual scanner has cycled to safe.
             bool safe=stage.Depot ? stage.Depot.ScannerSafe(entry.x)
+                : stage.Calib ? stage.Calib.ScannerSafe(entry.x)
                 : entry.x==8 ? stage.Lift.Green : stage.Tower.ScannerSafe(entry.x);
             if(tick==0 && safe)return Vector2.zero;
             tick=1;
